@@ -1,0 +1,6 @@
+{
+  "name": "Split or Steal",
+  "description": "Real-time multiplayer game theory arena with instant global matchmaking, live negotiation chat, and a real-time global trust index.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,232 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fredoka", system-ui, sans-serif;
+  --font-sans: "Patrick Hand", "Fredoka", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+:root {
+  --paper: #FAF6EC;
+  --paper-card: #FFFFFF;
+  --paper-alt: #F3ECE0;
+  --ink: #1F1E1B;
+  --ink-muted: #5C5952;
+  --ink-soft: #7E7A70;
+  --marker-yellow: #FFE066;
+  --marker-mint: #5CE1B8;
+  --marker-mint-dark: #107C5B;
+  --marker-coral: #FF7676;
+  --marker-coral-dark: #B92626;
+  --marker-blue: #74B9FF;
+}
+
+html, body, #root {
+  height: 100%;
+  background-color: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-sketch {
+  font-family: var(--font-sans);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Warm sketchbook graph-paper background */
+.doodle-paper {
+  background-color: #FAF6EC;
+  background-image:
+    linear-gradient(to right, rgba(77, 128, 178, 0.085) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(77, 128, 178, 0.085) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Notebook dot-grid surface for the active table */
+.doodle-table {
+  background-color: #FFFDF7;
+  background-image:
+    radial-gradient(rgba(31, 30, 27, 0.11) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Subtle horizontal ruled paper for chat panel */
+.doodle-lined {
+  background-color: #FAF6EC;
+  background-image: linear-gradient(
+    to bottom,
+    transparent 31px,
+    rgba(77, 128, 178, 0.11) 32px
+  );
+  background-size: 100% 32px;
+}
+
+/* Wobbly hand-drawn ink borders & hard offset sticker shadows */
+.sketch-box {
+  border: 2.5px solid var(--ink);
+  border-radius: 16px 12px 18px 14px / 14px 18px 12px 16px;
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.sketch-box-sm {
+  border: 2px solid var(--ink);
+  border-radius: 12px 9px 14px 10px / 10px 14px 9px 12px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.sketch-pill {
+  border: 2px solid var(--ink);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.sketch-btn {
+  border: 2.5px solid var(--ink);
+  border-radius: 14px 18px 12px 16px / 16px 12px 18px 14px;
+  box-shadow: 4px 4px 0 var(--ink);
+  transition: transform 120ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 120ms cubic-bezier(0.16, 1, 0.3, 1), background-color 120ms ease;
+}
+
+.sketch-btn:hover:not(:disabled) {
+  transform: translate(-1.5px, -1.5px);
+  box-shadow: 5.5px 5.5px 0 var(--ink);
+}
+
+.sketch-btn:active:not(:disabled) {
+  transform: translate(2.5px, 2.5px);
+  box-shadow: 1.5px 1.5px 0 var(--ink);
+}
+
+.sketch-btn-sm {
+  border: 2px solid var(--ink);
+  border-radius: 11px 14px 10px 13px / 13px 10px 14px 11px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transition: transform 110ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 110ms cubic-bezier(0.16, 1, 0.3, 1), background-color 110ms ease;
+}
+
+.sketch-btn-sm:hover:not(:disabled) {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.sketch-btn-sm:active:not(:disabled) {
+  transform: translate(1.5px, 1.5px);
+  box-shadow: 0.5px 0.5px 0 var(--ink);
+}
+
+/* Marker highlighter brush behind text */
+.highlight-yellow {
+  background: linear-gradient(102deg, transparent 0.5%, #FFE066 2.5%, #FFE066 96%, transparent 99%);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+.highlight-mint {
+  background: linear-gradient(102deg, transparent 0.5%, #7CECC9 2.5%, #7CECC9 96%, transparent 99%);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+.highlight-coral {
+  background: linear-gradient(102deg, transparent 0.5%, #FFA0A0 2.5%, #FFA0A0 96%, transparent 99%);
+  padding: 0 0.25em;
+  border-radius: 4px;
+}
+
+/* Smooth compositor-only animations */
+@keyframes doodle-pop {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) rotate(-2deg) scale(0.92);
+  }
+  70% {
+    opacity: 1;
+    transform: translateY(-2px) rotate(1deg) scale(1.03);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) rotate(0deg) scale(1);
+  }
+}
+
+@keyframes coin-flip-in {
+  0% {
+    opacity: 0;
+    transform: perspective(700px) rotateY(90deg) scale(0.9);
+  }
+  65% {
+    opacity: 1;
+    transform: perspective(700px) rotateY(-8deg) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(700px) rotateY(0deg) scale(1);
+  }
+}
+
+@keyframes doodle-wiggle {
+  0%, 100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes pulse-ring {
+  0% {
+    opacity: 0.7;
+    transform: scale(0.92);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.42);
+  }
+}
+
+.animate-reveal-pop {
+  animation: doodle-pop 320ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-coin-flip {
+  animation: coin-flip-in 480ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-wiggle {
+  animation: doodle-wiggle 2.4s ease-in-out infinite;
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.custom-scroll::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.custom-scroll::-webkit-scrollbar-thumb {
+  background: rgba(31, 30, 27, 0.2);
+  border-radius: 99px;
+}
+.custom-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(31, 30, 27, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-reveal-pop,
+  .animate-coin-flip,
+  .animate-wiggle,
+  .animate-pulse-ring {
+    animation: none !important;
+  }
+}
